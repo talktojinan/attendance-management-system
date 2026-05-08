@@ -1,0 +1,36 @@
+package com.example.Attendanceapp.controller;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.example.Attendanceapp.model.User;
+import com.example.Attendanceapp.service.Userservice;
+
+@RestController
+
+@RequestMapping("/user")
+public class Usercontroller {
+
+	@Autowired
+	private Userservice userservice;
+	
+	@PostMapping("/create")
+	public User createuser(@RequestBody User user) {
+		return userservice.createuser(user);
+	}
+	
+	@GetMapping("/{id}")
+	public User getuser(@PathVariable int id) {
+		return userservice.getuser(id);
+	}
+	
+	
+	
+	
+	
+}
